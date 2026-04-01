@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bibliothèque</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="public/css/style.css">
+</head>
+<body>
+
+    <!-- ── Navbar ── -->
+    <nav class="navbar">
+        <div class="brand" onclick="showPage('catalogue')">
+            <span>📚</span>
+            <span class="brand-name">Bibliothèque</span>
+        </div>
+        <div class="nav-links">
+            <a class="nav-link" onclick="showPage('catalogue')">Catalogue</a>
+            <a class="nav-link" id="link-emprunts" onclick="showPage('emprunts')" style="display:none">Mes emprunts</a>
+            <div class="nav-user" id="nav-user" style="display:none">
+                <div class="avatar" id="nav-avatar">?</div>
+                <span id="nav-nom"></span>
+            </div>
+            <button class="btn btn-outline btn-sm" id="btn-logout" onclick="logout()" style="display:none">Déconnexion</button>
+            <button class="btn btn-primary btn-sm" id="btn-login" onclick="showPage('login')">Connexion</button>
+        </div>
+    </nav>
+
+    <!-- ── Pages ── -->
+
+    <!-- PAGE : Catalogue -->
+    <div id="page-catalogue" class="page active">
+        <div class="page-hero">
+            <h1 class="hero-title">Notre Catalogue</h1>
+            <p class="hero-sub" id="hero-count">Chargement...</p>
+        </div>
+        <div class="container">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="search-input" class="search-input" placeholder="Rechercher un titre ou un auteur...">
+                <button class="btn btn-primary" onclick="rechercher()">Rechercher</button>
+                <button class="btn btn-ghost" onclick="clearSearch()" id="btn-clear" style="display:none">✕</button>
+            </div>
+            <div class="books-grid" id="books-grid">
+                <div class="loading">Chargement du catalogue...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE : Login -->
+    <div id="page-login" class="page">
+        <div class="auth-container">
+            <div class="auth-deco">
+                <div class="auth-emoji">📚</div>
+                <h2>Bienvenue dans votre bibliothèque</h2>
+                <p>Consultez le catalogue, gérez vos emprunts et bien plus encore.</p>
+            </div>
+            <div class="auth-form-box">
+                <h2 class="auth-title">Connexion</h2>
+                <div id="login-error" class="alert alert-error" style="display:none"></div>
+                <div class="form-group">
+                    <label class="form-label">Adresse email</label>
+                    <input type="email" id="login-email" class="form-input" placeholder="votre@email.fr">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mot de passe</label>
+                    <div class="input-row">
+                        <input type="password" id="login-mdp" class="form-input" placeholder="••••••••">
+                        <button type="button" class="toggle-pwd" onclick="togglePwd()">👁️</button>
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-full" onclick="login()">Se connecter</button>
+                <div class="auth-hint">
+                    <strong>Compte test :</strong> marie@email.fr — mot de passe : <code>password</code>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE : Mes emprunts -->
+    <div id="page-emprunts" class="page">
+        <div class="page-hero">
+            <h1 class="hero-title">Mes emprunts</h1>
+            <p class="hero-sub" id="emprunts-sub">Vos livres en cours</p>
+        </div>
+        <div class="container">
+            <div id="emprunts-list">
+                <div class="loading">Chargement...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE : Emprunter (confirmation) -->
+    <div id="page-emprunter" class="page">
+        <div class="container" style="max-width:540px; margin-top:3rem;">
+            <div class="confirm-box" id="confirm-box">
+                <!-- rempli dynamiquement -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ── Toast ── -->
+    <div class="toast" id="toast"></div>
+
+    <footer class="footer">
+        <span class="footer-brand">📚 Bibliothèque</span>
+        <span>BTS SIO SLAM — Session 2026</span>
+    </footer>
+
+    <script src="public/js/app.js"></script>
+</body>
+</html>
