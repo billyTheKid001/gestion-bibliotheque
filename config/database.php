@@ -1,16 +1,16 @@
 <?php
 function getConnexion(): PDO {
-    $host     = 'localhost';
-    $port     = '8889';       // MAMP → 8889 | XAMPP/WAMP → 3306
-    $dbname   = 'bibliotheque';
-    $user     = 'root';
-    $password = 'root';       // MAMP → 'root' | XAMPP → ''
+    $host   = 'localhost';
+    $port   = '8889';       // Port MySQL de MAMP
+    $dbname = 'bibliotheque';
+    $user   = 'root';
+    $password = 'root';     // ← nom unifié
 
     try {
         $pdo = new PDO(
             "mysql:host=$host;port=$port;dbname=$dbname;charset=utf8mb4",
             $user,
-            $password,
+            $password,      // ← correspond maintenant
             [
                 PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
                 PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
@@ -20,6 +20,6 @@ function getConnexion(): PDO {
         return $pdo;
     } catch (PDOException $e) {
         error_log($e->getMessage());
-        die(json_encode(['error' => 'Erreur de connexion à la base de données.']));
+        die("Erreur de connexion : " . $e->getMessage());
     }
 }
